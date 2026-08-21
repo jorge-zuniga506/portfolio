@@ -9,6 +9,7 @@ interface ProjectModalProps {
   project: Project | null;
   onClose: () => void;
   language: Language;
+  isInIframe: boolean;
 }
 
 const DOTS = ["#FF5F57", "#FEBC2E", "#C8FF2E"];
@@ -17,10 +18,12 @@ export default function ProjectModal({
   project,
   onClose,
   language,
+  isInIframe,
 }: ProjectModalProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const loadedRef = useRef(false);
   const [frameBlocked, setFrameBlocked] = useState(false);
+  const [iframeLoaded, setIframeLoaded] = useState(false);
   const t = copy[language].modal;
   const isOpen = project !== null;
 
@@ -46,16 +49,19 @@ export default function ProjectModal({
     };
   }, [isOpen]);
 
-  // Many sites send X-Frame-Options / CSP frame-ancestors and never render.
-  // If the frame has not reported a load shortly after opening, fall back
-  // to the screenshot instead of showing an empty white box.
+  // Some sites send X-Frame-Options / CSP frame-ancestors and never render.
+  // If the frame has not reported a load after a generous window, fall back
+  // to the screenshot instead of showing an empty box. The window is wide
+  // enough to cover slower cold-starts and image-heavy pages that take a
+  // few seconds to fire `onLoad`, not just an instant framing rejection.
   useEffect(() => {
     if (!isOpen) return;
     loadedRef.current = false;
     setFrameBlocked(false);
+    setIframeLoaded(false);
     const id = window.setTimeout(() => {
       if (!loadedRef.current) setFrameBlocked(true);
-    }, 2500);
+    }, 9000);
     return () => window.clearTimeout(id);
   }, [isOpen, project?.id]);
 
@@ -104,11 +110,11 @@ export default function ProjectModal({
               <div className="flex flex-none items-center gap-2.5">
                 <a
                   href={project.url}
-                  target="_blank"
+                  target={isInIframe ? "_top" : "_blank"}
                   rel="noreferrer"
                   className="focus-visible-ring whitespace-nowrap rounded-full bg-accent-lime px-4 py-[9px] text-[13px] font-semibold text-dark-bg transition-colors hover:bg-text-primary"
                 >
-                  {t.openFull} ↗
+                  {t.openFull} {isInIframe ? "→" : "↗"}
                 </a>
                 <button
                   ref={closeButtonRef}
@@ -137,18 +143,30 @@ export default function ProjectModal({
                   <p className="m-0 text-sm text-text-muted">{t.unavailable}</p>
                 </div>
               ) : (
-                <iframe
-                  src={project.url}
-                  title={project.title}
-                  onLoad={() => {
-                    loadedRef.current = true;
-                  }}
-                  // Keeps the browser's own blank/error page dark instead of
-                  // flashing a white rectangle inside the dark modal.
-                  style={{ colorScheme: "dark" }}
-                  className="block h-full min-h-[420px] w-full border-0"
-                  sandbox="allow-same-origin allow-scripts allow-popups allow-forms"
-                />
+                <>
+                  {!iframeLoaded && (
+                    <div className="absolute inset-0 z-1 flex flex-col items-center justify-center gap-3 bg-dark-bg">
+                      <span className="relative inline-flex h-2.5 w-2.5">
+                        <span className="absolute inset-0 rounded-full bg-accent-lime" />
+                        <span className="absolute inset-0 animate-pulse-ring rounded-full bg-accent-lime" />
+                      </span>
+                      <p className="mono-label tracking-[0.14em] text-text-dim">{t.loading}</p>
+                    </div>
+                  )}
+                  <iframe
+                    src={project.url}
+                    title={project.title}
+                    onLoad={() => {
+                      loadedRef.current = true;
+                      setIframeLoaded(true);
+                    }}
+                    // Keeps the browser's own blank/error page dark instead of
+                    // flashing a white rectangle inside the dark modal.
+                    style={{ colorScheme: "dark" }}
+                    className="relative block h-full min-h-[420px] w-full border-0"
+                    sandbox="allow-same-origin allow-scripts allow-popups allow-forms"
+                  />
+                </>
               )}
             </div>
 

@@ -5,20 +5,21 @@ import ScrollReveal from "./ScrollReveal";
 
 interface AboutProps {
   language: Language;
+  isInIframe: boolean;
 }
 
-export default function About({ language }: AboutProps) {
+export default function About({ language, isInIframe }: AboutProps) {
   const t = copy[language].about;
 
   return (
-    <section id="about" className="scroll-section shell py-28">
-      <ScrollReveal>
+    <section id="about" className={`scroll-section shell py-28 ${isInIframe ? "iframe-section" : ""}`}>
+      <ScrollReveal isInIframe={isInIframe}>
         <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-2">
           <div>
             <span className="mono-label tracking-[0.2em] text-accent-lime">
               {t.kicker}
             </span>
-            <p className="font-instrument-serif mt-6 text-[clamp(26px,3.4vw,42px)] leading-[1.24] tracking-[-0.01em] text-text-primary">
+            <p className="font-instrument-serif mt-6 text-[clamp(26px,3.4vw,42px)] leading-[1.24] tracking-[0.01em] text-text-primary">
               {t.big}
             </p>
           </div>

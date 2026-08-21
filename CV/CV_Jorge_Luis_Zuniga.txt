@@ -1,0 +1,54 @@
+JORGE LUIS ZUÑIGA BLANCO
+Desarrollador Full-Stack
+
+CONTACTO
+San José, Costa Rica
++506 7292-2828
+jorgeluiszb2@gmail.com
+https://www.linkedin.com/in/jorge-luis-z
+https://github.com/jorge-zuniga506
+Portfolio: https://tu-portfolio.com
+
+IDIOMAS
+Español: Nativo
+Inglés: Conversacional
+
+EDUCACIÓN
+- Forward Costa Rica: Tecnico Full-Stack (2026-ENE - 2026-JUN)
+- Bachillerato en Educación Media: Finalizado (2025)
+- Claude Certified Architect: Diseño de producción con Sistema de Multi-Agent, MCP y herramientas. (2026 ABRIL)
+
+HABILIDADES TÉCNICAS
+- Lenguajes de Programación: JavaScript, Python, Java, PHP
+- Frontend: React, Next.js, HTML5, CSS3
+- Backend: Node.js, Django, CakePHP, APIs REST, Autenticación
+- Bases de Datos: PostgreSQL, MySQL, MongoDB, Oracle DB
+- Herramientas y Prácticas: Git, GitHub, Metodologías Ágiles, Desarrollo Asistido por IA
+
+PERFIL PROFESIONAL
+Desarrollador Full-Stack con sólida experiencia práctica en la creación de plataformas web escalables y la automatización de procesos. Posee un dominio integral de lenguajes de programación (JavaScript, Python, Java, PHP), complementado con la construcción de interfaces dinámicas en el frontend (React, Next.js, HTML5, CSS3) y el desarrollo de arquitecturas backend robustas (Node.js, Django, CakePHP). Destaca en el diseño de APIs REST, implementación de sistemas de autenticación y gestión avanzada de bases de datos relacionales y no relacionales, incluyendo PostgreSQL, MySQL, MongoDB y Oracle DB.
+
+COMPETENCIAS CLAVE
+Desarrollo Full-Stack • Formación Técnica y Diseño Curricular • Mentoría y Coaching • Comunicación y Oratoria • Arquitectura de APIs REST • Diseño de Bases de Datos • Liderazgo Ágil de Equipos • Desarrollo Asistido por IA
+
+EXPERIENCIA PROFESIONAL
+- FWD Talent / FWD Marketplace (2026)
+  Desarrollé una plataforma escalable para conexión de talento técnico, con base de datos en la nube (Supabase) y control de versiones en GitHub.
+  Colaboré en equipo ágil (Trello, ClickUp, Slack), aplicando buenas prácticas de código limpio y mantenible.
+
+- Raíces del Golfo (Marzo 2026)
+  Construí una plataforma web de turismo comunitario de principio a fin: interfaz de usuario, base de datos y lógica de servidor.
+  Implementé un sistema de reservas y paneles de administración, e integré un chatbot con IA para atención al cliente.
+
+- DocScan Finance CR (Mayo 2026)
+  Desarrollé el backend para automatizar la extracción de datos de facturas y la generación de reportes en hojas de cálculo.
+  Diseñé la arquitectura del servidor con foco en rendimiento y escalabilidad para procesos financieros.
+
+- Explorador de Ecosistemas de Startups (Mayo 2026)
+  Desarrollé interfaces web interactivas y responsivas para una plataforma de mapeo de ecosistemas, en colaboración con otros desarrolladores.
+  Presenté la arquitectura técnica y el código del proyecto ante un tribunal evaluador.
+
+
+
+
+

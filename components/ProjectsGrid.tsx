@@ -8,9 +8,10 @@ import ScrollReveal from "./ScrollReveal";
 
 interface ProjectsGridProps {
   language: Language;
+  isInIframe: boolean;
 }
 
-export default function ProjectsGrid({ language }: ProjectsGridProps) {
+export default function ProjectsGrid({ language, isInIframe }: ProjectsGridProps) {
   const [selected, setSelected] = useState<Project | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const t = copy[language].work;
@@ -27,7 +28,7 @@ export default function ProjectsGrid({ language }: ProjectsGridProps) {
 
   return (
     <section id="work" className="scroll-section shell pb-10 pt-28">
-      <ScrollReveal>
+      <ScrollReveal isInIframe={isInIframe}>
         <div className="flex flex-wrap items-baseline justify-between gap-6">
           <h2 className="heading-2">
             {t.title}
@@ -43,6 +44,7 @@ export default function ProjectsGrid({ language }: ProjectsGridProps) {
             key={project.id}
             delay={Math.min(i, 5) * 0.07}
             className="h-full"
+            isInIframe={isInIframe}
           >
             <button
               type="button"
@@ -78,7 +80,7 @@ export default function ProjectsGrid({ language }: ProjectsGridProps) {
         ))}
       </div>
 
-      <ProjectModal project={selected} onClose={close} language={language} />
+      <ProjectModal project={selected} onClose={close} language={language} isInIframe={isInIframe} />
     </section>
   );
 }

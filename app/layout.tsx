@@ -27,18 +27,20 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Jorge Zuñiga Blanco — Full Stack Developer",
+  title: "Jorge Luis Zuñiga Blanco — Full-Stack Developer",
   description:
-    "Full Stack Developer with 8+ years of experience building scalable applications and exceptional user experiences. Based in Costa Rica.",
+    "Full-Stack Developer building scalable web platforms and automating business processes with JavaScript, Python, React, Next.js and Node.js. Based in San José, Costa Rica.",
   keywords: [
-    "Full Stack Developer",
+    "Full-Stack Developer",
     "React",
     "Next.js",
-    "TypeScript",
+    "Python",
+    "Django",
     "Node.js",
+    "PostgreSQL",
     "Portfolio",
   ],
-  authors: [{ name: "Jorge Zuñiga Blanco" }],
+  authors: [{ name: "Jorge Luis Zuñiga Blanco" }],
 };
 
 export default function RootLayout({

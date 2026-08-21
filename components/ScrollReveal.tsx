@@ -7,13 +7,19 @@ interface ScrollRevealProps {
   children: ReactNode;
   delay?: number;
   className?: string;
+  isInIframe?: boolean;
 }
 
 export default function ScrollReveal({
   children,
   delay = 0,
   className,
+  isInIframe = false,
 }: ScrollRevealProps) {
+  if (isInIframe) {
+    return <div className={className}>{children}</div>;
+  }
+
   return (
     <motion.div
       className={className}

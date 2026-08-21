@@ -291,4 +291,44 @@
   .no-outline:focus {
     outline: none;
   }
+
+  /* Iframe-specific styles */
+  .iframe-container {
+    transform-origin: top left;
+    width: 100%;
+  }
+
+  .iframe-container * {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .iframe-header {
+    position: sticky !important;
+    top: 0;
+    background: var(--color-dark-bg);
+    border-bottom: 1px solid var(--color-card-border);
+  }
+
+  .iframe-hero {
+    min-height: auto !important;
+    padding-top: 80px !important;
+    padding-bottom: 40px !important;
+  }
+
+  .iframe-section {
+    padding-top: 40px !important;
+    padding-bottom: 40px !important;
+  }
+
+  .iframe-footer {
+    padding-top: 20px !important;
+    padding-bottom: 20px !important;
+  }
+
+  @media (max-width: 768px) {
+    .iframe-container {
+      transform: scale(var(--iframe-scale, 1));
+    }
+  }
 }
